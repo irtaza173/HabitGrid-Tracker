@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="HabitGrid: track daily habits, keep streaks and see your year as a heatmap. Works offline, no sign-up." />
+    <title>HabitGrid · Habit Tracker</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23141a12'/><rect x='5' y='5' width='9' height='9' rx='2' fill='%2340c463'/><rect x='18' y='5' width='9' height='9' rx='2' fill='%23216e39'/><rect x='5' y='18' width='9' height='9' rx='2' fill='%2330a14e'/><rect x='18' y='18' width='9' height='9' rx='2' fill='%239be9a8'/></svg>" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <div>
+          <h1>HabitGrid</h1>
+          <p class="tag" id="today"></p>
+        </div>
+        <div class="actions">
+          <button id="export" class="ghost">Export</button>
+          <label class="ghost btn">Import<input id="import" type="file" accept="application/json" hidden /></label>
+        </div>
+      </header>
+
+      <section class="stats" id="stats"></section>
+
+      <form id="add" class="add" autocomplete="off">
+        <input id="name" type="text" maxlength="40" placeholder="New habit, e.g. Read 20 pages" required />
+        <div class="swatches" id="swatches" role="radiogroup" aria-label="Colour"></div>
+        <button type="submit" class="primary">Add habit</button>
+      </form>
+
+      <section id="list" class="list"></section>
+    </div>
+    <footer class="foot">Built by <a href="https://irtaza-portfolio.vercel.app" target="_blank" rel="noopener">Irtaza Nadeem</a> · TypeScript + Vite · your data stays on this device</footer>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
